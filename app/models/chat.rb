@@ -1,8 +1,8 @@
 class Chat < ApplicationRecord
-  belongs_to :application_model
+  belongs_to :application_model, foreign_key: 'application_id'
   has_many :messages, dependent: :destroy
   
-  validates :number, presence: true, uniqueness: { scope: :application_model_id }
+  validates :number, presence: true, uniqueness: { scope: :application_id }
   
   before_create :set_number
   

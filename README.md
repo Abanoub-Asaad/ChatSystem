@@ -21,4 +21,5 @@ Things you may want to cover:
 
 * Deployment instructions
 
-* ...
+* Create a MY SQL container
+`docker run -p 3316:3306 --name chat_system -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=chat_system_db -d mysql`

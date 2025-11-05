@@ -1,16 +1,21 @@
 class ApplicationModel < ApplicationRecord
   self.table_name = 'applications'
   
-  has_many :chats, dependent: :destroy
+  has_many :chats, foreign_key: 'application_id', dependent: :destroy
   
   validates :name, presence: true
-  validates :token, presence: true, uniqueness: true
+  validates :token, uniqueness: true, allow_blank: true
   
-  before_create :generate_token
+  before_validation :generate_token, on: :create
   
   private
   
   def generate_token
-    self.token = SecureRandom.hex(16) while token.blank? || self.class.exists?(token: token)
+    return if token.present?
+    
+    loop do
+      self.token = SecureRandom.hex(16)
+      break unless self.class.exists?(token: token)
+    end
   end
 end
