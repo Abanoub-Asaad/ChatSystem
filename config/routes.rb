@@ -12,8 +12,8 @@ Rails.application.routes.draw do
     namespace :v1 do
       resources :applications, param: :token, only: [:create, :show, :update] do
         resources :chats, param: :number, only: [:create, :index, :show] do
+          get 'messages/search', to: 'messages#search'
           resources :messages, param: :number, only: [:create, :index, :show]
-          get 'search', to: 'messages#search'
         end
       end
     end

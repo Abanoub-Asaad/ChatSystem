@@ -2,9 +2,9 @@ class Message < ApplicationRecord
   belongs_to :chat
   
   validates :body, presence: true
-  validates :number, presence: true, uniqueness: { scope: :chat_id }
+  validates :number, uniqueness: { scope: :chat_id }, allow_blank: true
   
-  before_create :set_number
+  before_validation :set_number, on: :create
   
   private
   
