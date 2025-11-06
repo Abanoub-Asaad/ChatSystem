@@ -27,7 +27,8 @@ class Api::V1::MessagesController < Api::V1::BaseController
     return render json: { error: 'Query parameter is required' }, status: :bad_request if query.blank?
     
     # Mock search response for now
-    results = @chat.messages.where('body LIKE ?', "%#{query}%").order(:number)
+    # results = @chat.messages.where('body LIKE ?', "%#{query}%").order(:number)
+    results = Message.search_elasticsearch(query, @chat.id).order(:number)
     render json: results.map { |message| message_response(message) }
   end
   
