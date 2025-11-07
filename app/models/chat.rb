@@ -4,5 +4,4 @@ class Chat < ApplicationRecord
   
   validates :number, uniqueness: { scope: :application_id }, allow_blank: true
   
-
 end

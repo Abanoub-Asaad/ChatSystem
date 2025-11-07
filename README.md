@@ -33,3 +33,9 @@ Things you may want to cover:
 
 * Indexing current messages in the db to the Elastic Search
 `rails elasticsearch:index_messages`
+
+* Update chats_count and messages_count manually 
+`rails counts:update`
+
+* Starting the Workers to do their jobs 
+`bundle exec sidekiq`

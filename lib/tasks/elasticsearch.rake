@@ -1,3 +1,5 @@
+# For manual indexing to the elastic search
+# USE COMMAND: rails elasticsearch:index_messages
 namespace :elasticsearch do
   desc "Index all existing messages"
   task index_messages: :environment do
