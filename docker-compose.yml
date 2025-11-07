@@ -31,6 +31,34 @@ services:
     volumes:
       - redis_data:/data
 
+  app:
+    build: .
+    container_name: rails_app
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mysql
+      - redis
+      - elasticsearch
+    environment:
+      - REDIS_HOST=redis
+      - DATABASE_HOST=mysql
+      - ELASTICSEARCH_HOST=elasticsearch
+    command: ["/wait-for-it.sh", "mysql:3306", "--", "rails", "server", "-b", "0.0.0.0"]
+
+  sidekiq:
+    build: .
+    container_name: sidekiq_worker
+    depends_on:
+      - mysql
+      - redis
+      - elasticsearch
+    environment:
+      - REDIS_HOST=redis
+      - DATABASE_HOST=mysql
+      - ELASTICSEARCH_HOST=elasticsearch
+    command: ["/wait-for-it.sh", "mysql:3306", "--", "bundle", "exec", "sidekiq"]
+
 volumes:
   mysql_data:
   elasticsearch_data:

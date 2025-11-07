@@ -3,13 +3,17 @@ class Api::V1::ChatsController < Api::V1::BaseController
   before_action :find_chat, only: [:show]
   
   def create
-    @chat = @application.chats.build
+    chat_number = REDIS_CLIENT.incr("chat_counter:#{@application.id}")
     
-    if @chat.save
-      render json: chat_response(@chat), status: :created
-    else
-      render json: { error: @chat.errors.full_messages }, status: :unprocessable_entity
-    end
+    # Queue job for async persistence
+    CreateChatJob.perform_async(@application.id, chat_number)
+    
+    # Return immediate response
+    render json: {
+      number: chat_number,
+      messages_count: 0,
+      created_at: Time.current
+    }, status: :created
   end
   
   def index

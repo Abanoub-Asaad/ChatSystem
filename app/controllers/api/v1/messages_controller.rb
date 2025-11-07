@@ -4,13 +4,17 @@ class Api::V1::MessagesController < Api::V1::BaseController
   before_action :find_message, only: [:show]
   
   def create
-    @message = @chat.messages.build(message_params)
+    message_number = REDIS_CLIENT.incr("message_counter:#{@chat.id}")
     
-    if @message.save
-      render json: message_response(@message), status: :created
-    else
-      render json: { error: @message.errors.full_messages }, status: :unprocessable_entity
-    end
+    # Queue job for async persistence
+    CreateMessageJob.perform_async(@chat.id, message_number, message_params[:body])
+    
+    # Return immediate response
+    render json: {
+      number: message_number,
+      body: message_params[:body],
+      created_at: Time.current
+    }, status: :created
   end
   
   def index

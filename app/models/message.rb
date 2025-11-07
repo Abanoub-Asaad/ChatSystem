@@ -4,7 +4,7 @@ class Message < ApplicationRecord
   validates :body, presence: true
   validates :number, uniqueness: { scope: :chat_id }, allow_blank: true
   
-  before_validation :set_number, on: :create
+
   after_create :index_to_elasticsearch
   after_update :index_to_elasticsearch
   after_destroy :remove_from_elasticsearch
@@ -39,11 +39,7 @@ class Message < ApplicationRecord
   
   private
   
-  def set_number
-    return if number.present?
-    
-    self.number = REDIS_CLIENT.incr("message_counter:#{chat_id}")
-  end
+
   
   def index_to_elasticsearch
     ELASTICSEARCH_CLIENT.index(

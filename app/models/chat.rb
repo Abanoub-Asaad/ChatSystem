@@ -4,13 +4,5 @@ class Chat < ApplicationRecord
   
   validates :number, uniqueness: { scope: :application_id }, allow_blank: true
   
-  before_validation :set_number, on: :create
-  
-  private
-  
-  def set_number
-    return if number.present?
-    
-    self.number = REDIS_CLIENT.incr("chat_counter:#{application_id}")
-  end
+
 end

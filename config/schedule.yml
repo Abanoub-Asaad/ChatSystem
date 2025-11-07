@@ -1,0 +1,4 @@
+update_counts:
+  cron: '0,45 * * * *'  # Every 45 minutes (at :00 and :45)
+  class: UpdateCountsJob
+  description: "Update chats_count and messages_count every 45 minutes"
