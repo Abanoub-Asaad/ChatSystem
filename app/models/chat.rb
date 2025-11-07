@@ -11,7 +11,6 @@ class Chat < ApplicationRecord
   def set_number
     return if number.present?
     
-    last_chat = application_model.chats.order(:number).last
-    self.number = last_chat ? last_chat.number + 1 : 1
+    self.number = REDIS_CLIENT.incr("chat_counter:#{application_id}")
   end
 end

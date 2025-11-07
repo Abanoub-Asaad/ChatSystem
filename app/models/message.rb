@@ -42,8 +42,7 @@ class Message < ApplicationRecord
   def set_number
     return if number.present?
     
-    last_message = chat.messages.order(:number).last
-    self.number = last_message ? last_message.number + 1 : 1
+    self.number = REDIS_CLIENT.incr("message_counter:#{chat_id}")
   end
   
   def index_to_elasticsearch
