@@ -33,7 +33,7 @@ docker-compose ps
 ```
 6. The API will be available at `http://localhost:3000/api/v1`
 
-
+### Screenshots of the app [here](images/)
 
 ## 📝 Example Usage
 
