@@ -43,8 +43,10 @@ services:
     environment:
       - REDIS_HOST=redis
       - DATABASE_HOST=mysql
-      - ELASTICSEARCH_HOST=elasticsearch
-    command: ["/wait-for-it.sh", "mysql:3306", "--", "rails", "server", "-b", "0.0.0.0"]
+      - DATABASE_PORT=3306
+      - ELASTICSEARCH_URL=http://elasticsearch:9200
+      - RAILS_ENV=development
+    command: sh -c "sleep 10 && rails db:migrate && rails server -b 0.0.0.0"
 
   sidekiq:
     build: .
@@ -53,11 +55,14 @@ services:
       - mysql
       - redis
       - elasticsearch
+      - app
     environment:
       - REDIS_HOST=redis
       - DATABASE_HOST=mysql
-      - ELASTICSEARCH_HOST=elasticsearch
-    command: ["/wait-for-it.sh", "mysql:3306", "--", "bundle", "exec", "sidekiq"]
+      - DATABASE_PORT=3306
+      - ELASTICSEARCH_URL=http://elasticsearch:9200
+      - RAILS_ENV=development
+    command: sh -c "sleep 20 && bundle exec sidekiq"
 
 volumes:
   mysql_data:

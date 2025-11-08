@@ -17,10 +17,6 @@ RUN bundle install
 # Copy application code
 COPY . .
 
-# Install wait-for-it script
-ADD https://raw.githubusercontent.com/vishnubob/wait-for-it/master/wait-for-it.sh /wait-for-it.sh
-RUN chmod +x /wait-for-it.sh
-
 # Expose port
 EXPOSE 3000
 

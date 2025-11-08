@@ -7,7 +7,7 @@ Rails.application.routes.draw do
 
   namespace :api do
     namespace :v1 do
-      resources :applications, param: :token, only: [:create, :show, :update] do
+      resources :applications, param: :token, only: [:create, :show] do
         resources :chats, param: :number, only: [:create, :index, :show] do
           get 'messages/search', to: 'messages#search'
           resources :messages, param: :number, only: [:create, :index, :show]

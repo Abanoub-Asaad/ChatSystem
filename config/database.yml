@@ -4,8 +4,10 @@ default: &default
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
   username: root
   password: root
-  host: localhost
-  port: 3316
+  host: <%= ENV.fetch("DATABASE_HOST") { "127.0.0.1" } %>
+  port: <%= ENV.fetch("DATABASE_PORT") { 3306 } %>
+  flags:
+    - FOUND_ROWS
 
 development:
   <<: *default
