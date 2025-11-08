@@ -23,9 +23,11 @@ docker-compose up -d
 ```
 3. Wait for services to initialize (about 30 seconds)
 
-4. **First time setup only** - Create and seed the database
+4. **First time setup only** - Create the database tables
 ```bash
-docker exe
+docker exec -it rails_app rails db:setup
+```
+> **Note:** Run this command only once when setting up the database for the first time.
 
 5. Verify services are running
 ```bash
@@ -33,7 +35,7 @@ docker-compose ps
 ```
 6. The API will be available at `http://localhost:3000/api/v1`
 
-### Screenshots of the app [here](images/)
+### 📸 Screenshots of the app can be found [here](images/)
 
 ## 📝 Example Usage
 
