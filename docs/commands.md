@@ -1,5 +1,12 @@
 ## Commands for learning 
 
+### Rebuild docker After Code Changes
+
+```bash
+docker-compose down
+docker-compose build --no-cache
+docker-compose up -d
+```
 
 * Create a MY SQL container
 

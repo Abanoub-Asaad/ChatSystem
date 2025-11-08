@@ -29,3 +29,9 @@ CREATE TABLE messages (
     CONSTRAINT fk_messages_chat FOREIGN KEY (chat_id) REFERENCES chats(id) ON DELETE CASCADE,
     CONSTRAINT unique_message_per_chat UNIQUE (chat_id, number)
 );
+
+-- Indexes for chats table  
+CREATE INDEX idx_chats_on_application_id ON chats(application_id);
+
+-- Indexes for messages table
+CREATE INDEX idx_messages_on_chat_id ON messages(chat_id);

@@ -22,7 +22,12 @@ cd chat-system
 docker-compose up -d
 ```
 3. Wait for services to initialize (about 30 seconds)
-4. Verify services are running
+
+4. **First time setup only** - Create and seed the database
+```bash
+docker exe
+
+5. Verify services are running
 ```bash
 docker-compose ps
 ```
