@@ -36,7 +36,7 @@ gem "image_processing", "~> 1.2"
 # gem "rack-cors"
 
 # Elasticsearch
-gem "elasticsearch", "~> 8.0"
+gem "elasticsearch", "~> 9.2"
 
 # Redis
 gem "redis", "~> 5.0"
